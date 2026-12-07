@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://finnuro.github.io/plikt-til-flyt/sitemap.xml

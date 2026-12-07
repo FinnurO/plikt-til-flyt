@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="nb" data-color-scheme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fra plikt til flyt – hva regnskap kan lære av helse</title>
+<meta name="description" content="Arbeidsnotat: hvordan mønsteret fra SMART on FHIR i helse kan brukes for rapportering rett fra regnskapet, som bidrag til regjeringens målbilde «Fra plikt til flyt».">
+<link rel="canonical" href="https://finnuro.github.io/plikt-til-flyt/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/vendor/designsystemet.css">
+<link rel="stylesheet" href="assets/css/vendor/designsystemet-theme.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<meta property="og:title" content="Fra plikt til flyt">
+<meta property="og:description" content="Hva regnskap kan lære av SMART on FHIR: rapportering rett fra regnskapet.">
+<meta property="og:type" content="website">
+</head>
+<body>
+
+<a class="ds-link skip-to-content" href="#main">Hopp til innhold</a>
+
+<div class="disclaimer-bar">
+  <div class="wrap">
+    <span>📎 <strong>Arbeidsnotat / utkast</strong> — et diskusjonsgrunnlag, ikke en offisiell Digdir-posisjon. <strong>Utviklet sammen med Claude Code.</strong></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand plain" href="./">
+      <span class="brand__mark" aria-hidden="true">PF</span>
+      <span class="brand__text">
+        <span class="brand__title">Fra plikt til flyt</span>
+        <span class="brand__subtitle">Rapportering rett fra regnskapet</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Hovedmeny">
+      <a href="./" aria-current="page">Forside</a>
+      <a href="analyse/">Analyse</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">SAF-T · SMART on FHIR · forenkling for næringslivet</span>
+        <h1>Hva regnskap kan lære av helse</h1>
+        <p class="lead">I helse kan en app startes inne i journalsystemet, hente det den trenger og fylle ut skjemaet selv. Dette notatet ser på hva det samme mønsteret kan bety for rapportering rett fra regnskapet, som et bidrag til regjeringens målbilde «Fra plikt til flyt».</p>
+        <div class="cta-row">
+          <a class="ds-button" data-color="accent" href="analyse/">Les analysen</a>
+          <a class="ds-button" data-variant="secondary" data-color="accent" href="analyse/#lag">Se sammenligningen lag for lag</a>
+          <a class="ds-button" data-variant="tertiary" data-color="accent" href="https://github.com/FinnurO/plikt-til-flyt" target="_blank" rel="noopener">Kildekode på GitHub</a>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <h2>Kort fortalt</h2>
+        <ul class="source-list">
+          <li><span class="dot" aria-hidden="true"></span><span><strong>SAF-T og SMART løser ulike problemer</strong><span class="desc">SAF-T gjør regnskapsdata flyttbare. SMART on FHIR gjør apper koblingsbare.</span></span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><strong>Kodeverk og sikkerhet finnes allerede</strong><span class="desc">SAF-T-kodene, Maskinporten og Altinn dekker mye av det SMART gjør i helse.</span></span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><strong>Tre lag mangler</strong><span class="desc">Et felles lese-API, en måte å starte apper i regnskapssystemet på, og plikter som maskiner kan lese.</span></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="hvorfor">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Hvorfor</span>
+        <h2>Tallene ligger allerede i regnskapet, men må likevel tastes inn på nytt</h2>
+        <p>Regjeringen la 23. juni 2026 fram <a class="ds-link" href="https://www.regjeringen.no/no/dokumenter/strategi-for-forenklinger-for-naringslivet-2026-2029/id3167327/" target="_blank" rel="noopener">Strategi for forenklinger for næringslivet 2026–2029</a>. Målbildet «Fra plikt til flyt» sier at rapportering skal gå digitalt og automatisk, direkte fra bedriftenes fagsystemer til myndighetene. Strategien sier også at pliktene i seg selv ikke alltid kan fjernes. Målet er derfor at plikten oppfylles uten at noen må fylle ut noe.</p>
+      </div>
+      <div class="card-grid">
+        <div class="ds-card">
+          <div class="pillar">
+            <span class="num">01</span>
+            <h3>Mønster, ikke teknologi</h3>
+            <p>FHIR og SMART skal ikke flyttes til regnskap. Det som kan flyttes, er delingen i lag: selve plikten, dataene, tilgangen og oppstarten av apper.</p>
+            <div class="tag-row"><span class="ds-tag" data-color="accent">SMART App Launch</span><span class="ds-tag" data-color="accent">FHIR</span></div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <div class="pillar">
+            <span class="num">02</span>
+            <h3>Bygg på det som finnes</h3>
+            <p>SAF-T-kodene spiller samme rolle som kodeverkene i helse. Maskinporten og Altinn dekker maskintilgang og representasjon.</p>
+            <div class="tag-row"><span class="ds-tag" data-color="accent">SAF-T</span><span class="ds-tag" data-color="accent">Maskinporten</span><span class="ds-tag" data-color="accent">Altinn</span></div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <div class="pillar">
+            <span class="num">03</span>
+            <h3>Gjør plikten maskinlesbar</h3>
+            <p>Når en plikt er beskrevet som åpne, versjonerte regler mot standardbegrepene, kan hver innsending spores tilbake til regelen og rettskilden.</p>
+            <div class="tag-row"><span class="ds-tag" data-color="accent">Regler som kode</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nxm">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Kjernen</span>
+        <h2>Fra N × M til N + M</h2>
+        <p>I dag må hver regnskapsleverandør bygge støtte for hver rapporteringsplikt. Hver ny eller endret plikt betyr at alle må bygge på nytt. Med en felles kontrakt bygger hver etat én app, og hver leverandør støtter kontrakten én gang.</p>
+      </div>
+      <ol class="flow">
+        <li><strong>Start fra regnskapet</strong><span>Brukeren trykker på en knapp i sitt eget regnskapssystem. Appen får virksomhet, periode og bruker med seg.</span></li>
+        <li><strong>Avgrenset tilgang</strong><span>Appen får lese bare det plikten trenger, for én virksomhet og én periode.</span></li>
+        <li><strong>Åpen regel</strong><span>Appen regner ut tallet etter en versjonert regel som alle kan lese.</span></li>
+        <li><strong>Bekreft og send</strong><span>Brukeren ser grunnlaget, bekrefter og sender inn.</span></li>
+        <li><strong>Kvittering tilbake</strong><span>Kvitteringen lagres som strukturerte data i regnskapet.</span></li>
+      </ol>
+      <div class="link-row">
+        <a class="ds-button" data-variant="secondary" data-color="accent" href="analyse/#nxm">Mer om N × M →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modeller">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Tre modeller for flyt</span>
+        <h2>Flyt kan bety tre ulike ting, med ulike juridiske konsekvenser</h2>
+      </div>
+      <div class="card-grid">
+        <div class="ds-card">
+          <div class="pillar">
+            <span class="num">01</span>
+            <h3>Systemet sender inn</h3>
+            <p>A-ordningen og mva-meldingen. Plikten består, men innsendingen er automatisert. N × M-problemet består også.</p>
+          </div>
+        </div>
+        <div class="ds-card">
+          <div class="pillar">
+            <span class="num">02</span>
+            <h3>Tilgang i stedet for innsending</h3>
+            <p>Data blir liggende der de oppstår, og en app leser dem med hjemmel eller samtykke. Dette er SMART-modellen.</p>
+          </div>
+        </div>
+        <div class="ds-card">
+          <div class="pillar">
+            <span class="num">03</span>
+            <h3>Flyt fra transaksjonen</h3>
+            <p>EHF mellom virksomheter fra 2027 og pliktig digital bokføring fra 2030. Da strømmer data allerede fra hendelsen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom:none;" id="finnes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Det som allerede finnes</span>
+        <h2>Mønsteret er prøvd i både helse og regnskap</h2>
+      </div>
+      <div class="card-grid cols-2">
+        <div class="ds-card">
+          <div class="pillar">
+            <h3>Statistikkpiloten i NSG&amp;B</h3>
+            <p>Regnet ut omsetning til SSB fra en SAF-T-fil som brukeren selv hentet ut. Piloten pekte på den manuelle eksporten som den største begrensningen.</p>
+            <div class="tag-row"><a class="ds-tag" data-color="accent" href="https://github.com/nordicsmartgovernment/statistikkpilot_ssb" target="_blank" rel="noopener">statistikkpilot_ssb</a></div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <div class="pillar">
+            <h3>Demo med SSBs RA-0187</h3>
+            <p>Bygger videre på piloten. SSBs app startes fra regnskapssystemet, leser saldobalansen per grupperingskode og skriver kvitteringen tilbake. Samme app virker i to ulike regnskapssystemer.</p>
+            <div class="tag-row"><span class="ds-tag" data-color="neutral">Lenke kommer</span></div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <div class="pillar">
+            <h3>SMART on FHIR for Altinn</h3>
+            <p>Legeerklæring i Altinn Studio som startes fra journalsystemet og fylles ut fra FHIR. Samme mønster, i helse.</p>
+            <div class="tag-row"><a class="ds-tag" data-color="accent" href="https://finnuro.github.io/forer-legeerklaering/" target="_blank" rel="noopener">forer-legeerklaering</a></div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <div class="pillar">
+            <h3>Regel-IDE</h3>
+            <p>Verktøy for å gjøre rettskilder om til sporbare, versjonerte regler. Et naturlig hjem for maskinlesbare rapporteringsplikter.</p>
+            <div class="tag-row"><a class="ds-tag" data-color="accent" href="https://finnuro.github.io/regel-ide/" target="_blank" rel="noopener">regel-ide</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h3>Om nettstedet</h3>
+      <p style="font-size:var(--ds-body-sm-font-size); color:var(--ds-color-text-subtle); max-width:34ch; margin:0;">
+        Arbeidsnotat i <a href="https://github.com/FinnurO/plikt-til-flyt" target="_blank" rel="noopener">plikt-til-flyt</a>
+        om rapportering rett fra regnskapet, med SMART on FHIR som forbilde.
+        Bygget med <a href="https://designsystemet.no/" target="_blank" rel="noopener">designsystemet.no</a>.
+      </p>
+    </div>
+    <div>
+      <h3>På nettstedet</h3>
+      <ul>
+        <li><a href="analyse/">Analyse</a></li>
+        <li><a href="analyse/#lag">Lag for lag</a></li>
+        <li><a href="analyse/#forslag">Forslag</a></li>
+        <li><a href="analyse/#kilder">Kilder</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Relatert</h3>
+      <ul>
+        <li><a href="https://github.com/FinnurO/plikt-til-flyt" target="_blank" rel="noopener">Kildekode på GitHub</a></li>
+        <li><a href="https://finnuro.github.io/forer-legeerklaering/" target="_blank" rel="noopener">SMART on FHIR for Altinn</a></li>
+        <li><a href="https://finnuro.github.io/regel-ide/" target="_blank" rel="noopener">Regel-IDE</a></li>
+        <li><a href="https://finnuro.github.io/forklaringsmodell-api/" target="_blank" rel="noopener">Forklaringsmodell-API</a></li>
+        <li><a href="https://github.com/nordicsmartgovernment" target="_blank" rel="noopener">Nordic Smart Government &amp; Business</a></li>
+      </ul>
+    </div>
+    <p class="fine">
+      Arbeidsnotat og utkast — ikke en offisiell nettside for Digitaliseringsdirektoratet (Digdir), og ikke en offisiell posisjon.
+      Kildekode på <a href="https://github.com/FinnurO/plikt-til-flyt" target="_blank" rel="noopener">GitHub</a>.
+    </p>
+    <p class="fine">
+      <strong>Utviklet sammen med Claude Code</strong> (Anthropic). Innholdet er ikke fasitsjekket av jurister eller regnskapsfaglige; behandle det som et utkast og meld gjerne fra via «Gi tilbakemelding».
+    </p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
